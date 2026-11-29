@@ -69,7 +69,7 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
   - Renovate で検知して stg で GPU ワークロードと Argo Workflows のテストを実行。入れ替えを Drift に切り替え、Budget で夜間に限定した
   - 研究開発クラスタへの先行導入で、ノードがクラスタに参加できなくなる AMI の不具合を本番展開前に発見。upstream に報告し、修正された（[awslabs/amazon-eks-ami#2855](https://github.com/awslabs/amazon-eks-ami/issues/2855)）
 
-**技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Renovate, Terraform, New Relic (Datadog から移行)
+**技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Terraform, New Relic (Datadog から移行)
 
 ---
 
