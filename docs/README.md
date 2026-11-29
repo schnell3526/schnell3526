@@ -4,7 +4,7 @@
 | -------- | -------------------------------------------------------------------------- |
 | 居住地   | 東京都                                                                     |
 | 最終学歴 | 早稲田大学大学院基幹理工学研究科 河原大輔研究室 (自然言語処理専攻; 修士卒) |
-| 資格     | TOEIC Listening & Reading Test 810 / 個人情報保護士                        |
+| 資格     | TOEIC Listening & Reading Test 810 / 個人情報保護士 / 普通自動車運転免許 |
 | 現所属   | Sansan株式会社                                                             |
 | 職種     | ML Platform Engineer                                                       |
 | リンク   | [GitHub](https://github.com/schnell3526) / [Hugging Face](https://huggingface.co/schnell) |
@@ -68,15 +68,14 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
   - 長寿命のワークロードで、`expireAfter` による入れ替えが Node Disruption Budget を無視して日中に起きることが課題だった
   - Renovate で検知して stg で GPU ワークロードと Argo Workflows のテストを実行。入れ替えを Drift に切り替え、Budget で夜間に限定した
   - 研究開発クラスタへの先行導入で、ノードがクラスタに参加できなくなる AMI の不具合を本番展開前に発見。upstream に報告し、修正された（[awslabs/amazon-eks-ami#2855](https://github.com/awslabs/amazon-eks-ami/issues/2855)）
-- 拡張コンポーネント：Argo CD と連携する Image 更新 worker、Job/Workflow の完了通知、GPU の RI 使用量を把握する Controller を実装
 
-**技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Renovate, Terraform, Datadog, New Relic
+**技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Terraform, New Relic (Datadog から移行)
 
 ---
 
 ### GENIAC プロジェクト: GPU クラスタの構築 (2025/07〜2026/02、2026/07〜現在; 2027/02 終了予定)
 
-経済産業省 GENIAC プロジェクトで、Cycle3（テーマ「視覚接地した文書特化型視覚言語基盤モデルの構築」）から現在の Cycle4 まで、GPU クラスタの構築管理をリードしています。チームは MLOps エンジニア 1 名（自分）、ML エンジニア 3 名、プロジェクトリード 1 名です。
+経済産業省 GENIAC プロジェクトで、Cycle3（テーマ「視覚接地した文書特化型視覚言語基盤モデルの構築」）から現在の Cycle4（テーマ「文書に特化した指示追従能力の高い視覚言語モデルの開発」）まで、GPU クラスタの構築管理をリードしています。チームは MLOps エンジニア 1 名（自分）、ML エンジニア 3 名、プロジェクトリード 1 名です。
 
 **技術選定**
 
@@ -88,10 +87,10 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
 - H100 の学習環境（p5.48xlarge（H100 × 8）、EFA、Placement Group）を Terraform で構築し、インフラ担当 1 名で 3 週間でマルチユーザー運用・監視・セキュリティ対応まで提供開始（Cycle3）
   - ODCR で確保した GPU を遊ばせないよう、非同期の Job 投入を前提にした。ノード内の GPU 共有は、cgroups の検証を経て Slurm の gres と CPU / メモリ配分のルールで実現
 - GCS→S3 のキャッシュプロキシ（Google Cloud SDK・AWS SDK 互換、Go）を設計し、実装の一部はインターン生に委譲
-  - 約 20TB を 100 エポック以上直接読むと転送コストは試算で約 $240,000。データガバナンス上、事前の丸ごとコピーは不可だった
+  - 約 20TB を 100 エポック以上直接読むと転送コストは試算で約 $240,000。prefix の構造上、事前にコピーすると不要なデータも含まれるため、この方法は取れなかった
   - ML 側の変更をエンドポイント設定のみに抑え、転送料金を 1/100 以下に削減（遅延は 10〜20% 程度）。大規模な事前学習が可能になった
   - Cycle3 は各ノードに systemd で、Cycle4 は Pod 単位の認可のためサイドカーでデプロイ
-- GPU 監視を構築。Cycle3 はセキュリティ基準上 W&B が使えず、CloudWatch と Slack の低利用アラートを自作。Cycle4 は DaemonSet と New Relic で、SM・帯域・NVLink 使用率や Xid エラーまで収集
+- GPU 監視を構築。Cycle3 は短い準備期間に少人数で提供するため、セキュリティチェックが必要な外部 SaaS（W&B）ではなく、CloudWatch と Slack の低利用アラートを自作。Cycle4 は DaemonSet と New Relic で、SM・帯域・NVLink 使用率や Xid エラーまで収集
 - CTO・情報セキュリティ部門長と折衝し、IAM Identity Center が使えない組織外アカウントで、Private Subnet とクロスアカウント IAM ロール + SSM Session Manager のアクセス経路を設計。監査ログは SIEM に、メトリクスは OAM で既存ダッシュボードに統合
 
 **技術スタック：** AWS ParallelCluster (Slurm, CloudFormation), Amazon EKS, Terraform, Amazon CloudWatch, New Relic, Okta
@@ -118,7 +117,7 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
 ### 採用・組織開発 (2025/04〜現在)
 
 - MLOps エンジニアの技術面接を担当（30 名以上を面接し、テクニカルリード相当の複数名が入社）
-- 求められるスキルの言語化、評価基準の策定、JD の執筆
+- 求められるスキルの言語化、JD の執筆
 - インターン生 2 名のメンタリング
 - コミュニティイベント登壇：[渋谷 Biz × AI: ビジネスにおける AI 利活用 事例勉強会 第4回](https://sansan.connpass.com/event/380668)
 
