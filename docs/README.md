@@ -68,9 +68,8 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
   - 長寿命のワークロードで、`expireAfter` による入れ替えが Node Disruption Budget を無視して日中に起きることが課題だった
   - Renovate で検知して stg で GPU ワークロードと Argo Workflows のテストを実行。入れ替えを Drift に切り替え、Budget で夜間に限定した
   - 研究開発クラスタへの先行導入で、ノードがクラスタに参加できなくなる AMI の不具合を本番展開前に発見。upstream に報告し、修正された（[awslabs/amazon-eks-ami#2855](https://github.com/awslabs/amazon-eks-ami/issues/2855)）
-- 拡張コンポーネント：Argo CD と連携する Image 更新 worker、Job/Workflow の完了通知、GPU の RI 使用量を把握する Controller を実装
 
-**技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Renovate, Terraform, Datadog, New Relic
+**技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Renovate, Terraform, New Relic (Datadog から移行)
 
 ---
 
