@@ -87,7 +87,7 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
 - H100 の学習環境（p5.48xlarge（H100 × 8）、EFA、Placement Group）を Terraform で構築し、インフラ担当 1 名で 3 週間でマルチユーザー運用・監視・セキュリティ対応まで提供開始（Cycle3）
   - ODCR で確保した GPU を遊ばせないよう、非同期の Job 投入を前提にした。ノード内の GPU 共有は、cgroups の検証を経て Slurm の gres と CPU / メモリ配分のルールで実現
 - GCS→S3 のキャッシュプロキシ（Google Cloud SDK・AWS SDK 互換、Go）を設計し、実装の一部はインターン生に委譲
-  - 約 20TB を 100 エポック以上直接読むと転送コストは試算で約 $240,000。データガバナンス上、事前の丸ごとコピーは不可だった
+  - 約 20TB を 100 エポック以上直接読むと転送コストは試算で約 $240,000。prefix の構造上、事前にコピーすると不要なデータも含まれるため、この方法は取れなかった
   - ML 側の変更をエンドポイント設定のみに抑え、転送料金を 1/100 以下に削減（遅延は 10〜20% 程度）。大規模な事前学習が可能になった
   - Cycle3 は各ノードに systemd で、Cycle4 は Pod 単位の認可のためサイドカーでデプロイ
 - GPU 監視を構築。Cycle3 はセキュリティ基準上 W&B が使えず、CloudWatch と Slack の低利用アラートを自作。Cycle4 は DaemonSet と New Relic で、SM・帯域・NVLink 使用率や Xid エラーまで収集
