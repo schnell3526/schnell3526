@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "preset-japanese": {
+      "sentence-length": { "max": 160 },
+      "no-doubled-joshi": { "severity": "warning" }
+    }
+  }
+}
