@@ -90,7 +90,7 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
   - 約 20TB を 100 エポック以上直接読むと転送コストは試算で約 $240,000。prefix の構造上、事前にコピーすると不要なデータも含まれるため、この方法は取れなかった
   - ML 側の変更をエンドポイント設定のみに抑え、転送料金を 1/100 以下に削減（遅延は 10〜20% 程度）。大規模な事前学習が可能になった
   - Cycle3 は各ノードに systemd で、Cycle4 は Pod 単位の認可のためサイドカーでデプロイ
-- GPU 監視を構築。Cycle3 はセキュリティ基準上 W&B が使えず、CloudWatch と Slack の低利用アラートを自作。Cycle4 は DaemonSet と New Relic で、SM・帯域・NVLink 使用率や Xid エラーまで収集
+- GPU 監視を構築。Cycle3 は短い準備期間に少人数で提供するため、セキュリティチェックが必要な外部 SaaS（W&B）ではなく、CloudWatch と Slack の低利用アラートを自作。Cycle4 は DaemonSet と New Relic で、SM・帯域・NVLink 使用率や Xid エラーまで収集
 - CTO・情報セキュリティ部門長と折衝し、IAM Identity Center が使えない組織外アカウントで、Private Subnet とクロスアカウント IAM ロール + SSM Session Manager のアクセス経路を設計。監査ログは SIEM に、メトリクスは OAM で既存ダッシュボードに統合
 
 **技術スタック：** AWS ParallelCluster (Slurm, CloudFormation), Amazon EKS, Terraform, Amazon CloudWatch, New Relic, Okta
