@@ -1,5 +1,3 @@
-### Shuntaro Ito
-
 **ML Platform Engineer** at Sansan · Tokyo, Japan
 
 ML Platform Engineer with a background in NLP research.<br>
