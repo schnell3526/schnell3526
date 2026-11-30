@@ -43,7 +43,9 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
 - セキュリティ：経路を 443 番ポートに統一して認証を外部 IdP に寄せ、アクセスをブラウザに限定してエンタープライズブラウザで DLP をかける方式を提案・導入
 - Job：厳格な GitOps ではなく、CLI で気軽に投入できることを最優先に設計。Karpenter で必要なときだけノードを確保し、長時間処理のオフロード先にもした
 - 将来の GPU 共有（RI、Capacity Blocks for ML の H100）を見据え、Kueue を初期から導入
-- クラスタ全体：ネットワーク設計、安全かつコスト効率良く CDE をノードに乗せるための NodePool 設計、NewRelic へのメトリクス連携、Tetragon (eBPF) による監査ログ取得&連携、データ共有設計
+- クラスタ全体：ネットワーク設計、安全かつコスト効率良く CDE をノードに乗せるための NodePool 設計、New Relic へのメトリクス連携、Tetragon (eBPF) による監査ログ取得&連携、データ共有設計
+- 障害対応：CDE のノードで kubelet が停止すると、PV がデタッチできず CDE を再起動できなくなる問題に対応
+  - Karpenter の Node Auto Repair 単体では復旧に 30 分かかり利用者の体験が悪いため、その仕組みに乗せる薄い Controller を内製して対応
 
 **成果**
 
@@ -69,8 +71,8 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
   - 入れ替えを Drift に切り替え、Budget で夜間に限定した
   - 研究開発クラスタへの先行導入で、ノードがクラスタに参加できなくなる AMI の不具合を本番展開前に発見。upstream に報告し、修正された（[awslabs/amazon-eks-ami#2855](https://github.com/awslabs/amazon-eks-ami/issues/2855)）
 - prefix delegation に伴う IP prefix の fragmentation の対応
-  - prefix delegation を有効にしていたため、/28 の prefix を連続的に確保するができず (fragmentaion)　Node は起動できるが Pod が起動できない障害が発生
-  - aws-node のログから fragmentation 問題を疑い早期に応急対応、その後ダウンタイムなしでのサブネット設計を変更をリード
+  - prefix delegation を有効にしていたため、fragmentation により連続した /28 の prefix を確保できず、Node は起動しても Pod を起動できない障害が発生
+  - aws-node のログから fragmentation を疑い、早期に応急対応
 
 **技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Terraform, New Relic (Datadog から移行)
 
