@@ -44,6 +44,9 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
 - Job：厳格な GitOps ではなく、CLI で気軽に投入できることを最優先に設計。Karpenter で必要なときだけノードを確保し、長時間処理のオフロード先にもした
 - 将来の GPU 共有（RI、Capacity Blocks for ML の H100）を見据え、Kueue を初期から導入
 - クラスタ全体：ネットワーク設計、安全かつコスト効率良く CDE をノードに乗せるための NodePool 設計、New Relic へのメトリクス連携、Tetragon (eBPF) による監査ログ取得&連携、データ共有設計
+- 障害対応：CDE のノードで kubelet が停止すると、PV がデタッチできず CDE を再起動できなくなる問題に対応
+  - Karpenter の Node Auto Repair でも自動復旧できるが、30 分かかり利用者の体験が悪かった
+  - 復旧の処理は自作せず、Auto Repair の仕組みに乗せる薄い Controller を内製して対応
 
 **成果**
 
