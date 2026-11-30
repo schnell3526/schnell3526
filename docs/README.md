@@ -43,14 +43,14 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
 - セキュリティ：経路を 443 番ポートに統一して認証を外部 IdP に寄せ、アクセスをブラウザに限定してエンタープライズブラウザで DLP をかける方式を提案・導入
 - Job：厳格な GitOps ではなく、CLI で気軽に投入できることを最優先に設計。Karpenter で必要なときだけノードを確保し、長時間処理のオフロード先にもした
 - 将来の GPU 共有（RI、Capacity Blocks for ML の H100）を見据え、Kueue を初期から導入
-- クラスタ全体：VPC / Egress 制御、Tetragon (eBPF) による監視、Pod Identity 前提の権限委譲、監査要件を満たす Secrets 配布、NodePool 分離、New Relic への監査ログ・メトリクス統合
+- クラスタ全体：ネットワーク設計、安全かつコスト効率良く CDE をノードに乗せるための NodePool 設計、NewRelic へのメトリクス連携、Tetragon (eBPF) による監査ログ取得&連携、データ共有設計
 
 **成果**
 
 - 3 部門・70 名以上が移行
 - 提案した「ブラウザ限定 + DLP」の方式が全社のセキュリティ基準になり、AI 利用制限の下でも AI エージェントを活用した開発を継続できる環境を実現
 - 主に自動停止で月額 $10,000 弱を削減し、環境構築の依頼は月 1〜2 件に減少
-- 月 1,000 本以上の Job が実行され（マルチノード分散学習に対応）、実験スループットが大幅に向上
+- 月 1,000 本以上の Job が実行され（マルチノード分散学習に対応）、実験スループットが向上
 
 **技術スタック：** EKS, Karpenter, GPU Operator, Kueue, Coder, Tetragon, New Relic, Terraform
 
@@ -58,16 +58,19 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
 
 ### EKS アプリケーションプラットフォーム（推論基盤 Circuit）の設計・構築・運用 (2025/10〜現在)
 
-研究開発部門向け ML 基盤「Circuit」の Platform チームで、本番 150〜250 ノードの EKS クラスタのオーナーとして設計から運用まで担当しています。
+研究開発部門向け ML 基盤「Circuit」の Platform チームで、本番 80〜250 ノード (負荷により増減) の EKS クラスタのオーナーとして設計から運用まで担当しています。
 
 - 設計・運用体制：Platform の責務境界、IRSA の運用方針と責務移譲、マルチテナントの NodePool を設計。バージョン更新戦略や各 Controller の運用方針も策定
 - アドオン更新：年 1 回の一括更新から、週 2 回程度の継続的な更新に移行
   - 約 20 種類（Karpenter, GPU Operator, Istio など）を Renovate で管理し、3 名で分担。影響を理解して更新する運用にして、知識のキャッチアップの場にした
-  - セキュリティを強化し、Blue/Green 方式のクラスタ更新の負担と属人化も解消
+  - こまめな Addon 更新でセキュリティを強化し、Blue/Green 方式のクラスタ更新の際のビッグバン化を解消
 - AMI 更新：クラスタの更新と一体だった運用を、リリースごと（1〜2 週間に 1 回程度）に移行
   - 長寿命のワークロードで、`expireAfter` による入れ替えが Node Disruption Budget を無視して日中に起きることが課題だった
-  - Renovate で検知して stg で GPU ワークロードと Argo Workflows のテストを実行。入れ替えを Drift に切り替え、Budget で夜間に限定した
+  - 入れ替えを Drift に切り替え、Budget で夜間に限定した
   - 研究開発クラスタへの先行導入で、ノードがクラスタに参加できなくなる AMI の不具合を本番展開前に発見。upstream に報告し、修正された（[awslabs/amazon-eks-ami#2855](https://github.com/awslabs/amazon-eks-ami/issues/2855)）
+- prefix delegation に伴う IP prefix の fragmentation の対応
+  - prefix delegation を有効にしていたため、/28 の prefix を連続的に確保するができず (fragmentaion)　Node は起動できるが Pod が起動できない障害が発生
+  - aws-node のログから fragmentation 問題を疑い早期に応急対応、その後ダウンタイムなしでのサブネット設計を変更をリード
 
 **技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Terraform, New Relic (Datadog から移行)
 
