@@ -72,7 +72,7 @@ GPU 基盤や CDE（Cloud Development Environment）/ Job 基盤など、ML 特�
   - 研究開発クラスタへの先行導入で、ノードがクラスタに参加できなくなる AMI の不具合を本番展開前に発見。upstream に報告し、修正された（[awslabs/amazon-eks-ami#2855](https://github.com/awslabs/amazon-eks-ami/issues/2855)）
 - prefix delegation に伴う IP prefix の fragmentation の対応
   - prefix delegation を有効にしていたため、fragmentation により連続した /28 の prefix を確保できず、Node は起動しても Pod を起動できない障害が発生
-  - aws-node のログから fragmentation を疑って早期に応急対応し、その後、ダウンタイムなしでのサブネット設計の変更をリード
+  - aws-node のログから fragmentation を疑い、早期に応急対応
 
 **技術スタック：** EKS, Karpenter, GPU Operator, Argo CD, Argo Workflows, Argo Rollouts, KEDA, Istio, Terraform, New Relic (Datadog から移行)
 
