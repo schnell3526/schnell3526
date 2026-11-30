@@ -1,0 +1,31 @@
+{% include head-custom-google-analytics.html %}
+
+<style media="print">
+  @page { size: A4; margin: 14mm; }
+
+  body { font-size: 10pt; line-height: 1.55; color: #000; }
+
+  #skip-to-content, .page-header .btn, .site-footer, .main-content hr { display: none; }
+
+  .page-header { padding: 0 0 3mm; margin-bottom: 4mm; text-align: left; color: #000; background: none; border-bottom: 1.5pt solid #000; }
+  /* project-name は最初の見出し「基本情報」になり重複するので、tagline を表題にする */
+  .page-header .project-name { display: none; }
+  .page-header .project-tagline { margin: 0; font-size: 18pt; font-weight: bold; opacity: 1; }
+
+  .main-content { max-width: none; margin: 0; padding: 0; font-size: 10pt; color: #000; }
+  .main-content h1, .main-content h2, .main-content h3 { margin: 4mm 0 2mm; line-height: 1.35; color: #000; break-after: avoid; }
+  .main-content h1 { font-size: 15pt; }
+  .main-content h2 { font-size: 13pt; border-bottom: 0.75pt solid #999; }
+  .main-content h3 { font-size: 11pt; }
+  .main-content p, .main-content ul { margin: 0 0 2mm; orphans: 3; widows: 3; }
+  .main-content p:has(> strong:only-child) { break-after: avoid; }
+  .main-content li, .main-content tr { break-inside: avoid; }
+
+  .main-content table { display: table; width: 100%; overflow: visible; }
+  .main-content th, .main-content td { padding: 1mm 2mm; }
+  .main-content th:first-child, .main-content td:first-child { white-space: nowrap; }
+
+  .main-content a { color: #000; text-decoration: underline; overflow-wrap: anywhere; }
+  /* 紙ではリンクを開けないため、基本情報の表だけ URL を併記する */
+  .main-content table a::after { content: " (" attr(href) ")"; }
+</style>
