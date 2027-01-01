@@ -4,7 +4,7 @@
     "lint": "textlint README.md docs/README.md"
   },
   "devDependencies": {
-    "textlint": "16.1.2",
+    "textlint": "16.2.1",
     "textlint-rule-preset-japanese": "10.0.4"
   }
 }
